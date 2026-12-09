@@ -1,61 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
+
+<img src="public/favicon/web-app-manifest-192x192.png" alt="Logo JAGA RAPERDA" width="96">
+
+# JAGA RAPERDA Kalimantan Selatan
+
+**Portal Aspirasi & Partisipasi Publik untuk Rancangan Peraturan Daerah**
+
+Masyarakat dapat membaca Raperda, menyampaikan masukan, dan melacak tindak lanjutnya secara terbuka.
+
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-3-FB70A9?logo=livewire&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
+
+</div>
+
+![Beranda JAGA RAPERDA](docs/screenshots/01-beranda.png)
+
+---
+
+## Daftar Isi
+
+- [Tentang](#tentang)
+- [Fitur Utama](#fitur-utama)
+- [Tangkapan Layar](#tangkapan-layar)
+- [Teknologi](#teknologi)
+- [Instalasi](#instalasi)
+- [Alur Status Aspirasi](#alur-status-aspirasi)
+- [Struktur Proyek](#struktur-proyek)
+
+## Tentang
+
+**JAGA RAPERDA** adalah wadah partisipasi publik dalam penyusunan Rancangan Peraturan Daerah (Raperda) di Provinsi Kalimantan Selatan. Warga bisa menyampaikan aspirasi tanpa perlu membuat akun. Setiap aspirasi mendapat **nomor laporan unik** (`JRP-YYYY-MM-NNNNNN`) untuk melacak statusnya. Petugas mengelola, menanggapi, dan menindaklanjuti aspirasi melalui panel admin.
+
+## Fitur Utama
+
+### Untuk Masyarakat
+
+| Fitur | Keterangan |
+| --- | --- |
+| 📜 **Publikasi Raperda** | Daftar Raperda dengan pencarian, filter tahun dan status, serta berkas yang dapat diunduh |
+| 📝 **Form Aspirasi** | Kirim masukan beserta lampiran (PDF/JPG/PNG), boleh anonim, dilindungi reCAPTCHA |
+| 🔎 **Lacak Aspirasi** | Cek status dan tanggapan memakai nomor laporan |
+| ✅ **Aspirasi Tersampaikan** | Etalase aspirasi yang sudah selesai ditindaklanjuti |
+| 📰 **Berita & Galeri** | Publikasi kegiatan dan dokumentasi foto |
+| 📱 **Responsif** | Nyaman diakses dari ponsel maupun desktop |
+
+### Untuk Admin / Petugas
+
+| Fitur | Keterangan |
+| --- | --- |
+| 📊 **Dashboard** | Statistik aspirasi, tren 12 bulan, distribusi status, indeks kepuasan (NSI), dan Top 5 Raperda |
+| 📥 **Antrian Aspirasi** | Verifikasi, tanggapi, tolak, atau selesaikan aspirasi, dengan tenggat tindak lanjut |
+| 🗂️ **CRUD Raperda, Berita, Galeri** | Manajemen konten lengkap berbasis Livewire |
+| ⏰ **Auto-Expire** | Scheduler mingguan menandai aspirasi yang melewati tenggat sebagai *kadaluwarsa* |
+| 🔐 **Keamanan** | Middleware admin, throttle unduhan berkas, dan pencegahan *path traversal* |
+| 🗺️ **SEO** | `sitemap.xml` dinamis dan meta tag |
+
+## Tangkapan Layar
+
+### Halaman Publik
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/02-raperda.png" alt="Daftar Raperda"><p align="center"><b>Publikasi Raperda</b></p></td>
+    <td width="50%"><img src="docs/screenshots/04-ajukan-aspirasi.png" alt="Form Aspirasi"><p align="center"><b>Form Aspirasi</b></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/05-tracking.png" alt="Lacak Status"><p align="center"><b>Lacak Status Laporan</b></p></td>
+    <td><img src="docs/screenshots/06-aspirasi-sukses.png" alt="Aspirasi Tersampaikan"><p align="center"><b>Aspirasi Tersampaikan</b></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/07-publikasi.png" alt="Berita"><p align="center"><b>Berita / Publikasi</b></p></td>
+    <td><img src="docs/screenshots/09-kontak.png" alt="Kontak"><p align="center"><b>Kontak</b></p></td>
+  </tr>
+</table>
+
+### Panel Admin
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/11-admin-dashboard.png" alt="Dashboard Admin"><p align="center"><b>Dashboard</b></p></td>
+    <td width="50%"><img src="docs/screenshots/12-admin-antrian-aspirasi.png" alt="Antrian Aspirasi"><p align="center"><b>Antrian Aspirasi</b></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/13-admin-raperda.png" alt="Manajemen Raperda"><p align="center"><b>Manajemen Raperda</b></p></td>
+    <td><img src="docs/screenshots/14-admin-berita.png" alt="Manajemen Berita"><p align="center"><b>Manajemen Berita</b></p></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/10-login.png" alt="Login Pegawai"><p align="center"><b>Login Khusus Pegawai</b></p></td>
+  </tr>
+</table>
+
+### Tampilan Mobile
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="docs/screenshots/m1-beranda-mobile.png" alt="Beranda Mobile" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/m2-ajukan-mobile.png" alt="Form Aspirasi Mobile" width="260">
 </p>
 
-## About Laravel
+## Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** Laravel 12, Livewire 3, Laravel Breeze (autentikasi)
+- **Frontend:** Bootstrap 5.3, Bootstrap Icons, SCSS, Alpine.js, SweetAlert2, Choices.js, Chart.js
+- **Build tool:** Vite 7
+- **Database:** MySQL 8
+- **Lainnya:** Google reCAPTCHA (`anhskohbo/no-captcha`), Laravel Scheduler
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Instalasi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Prasyarat:** PHP 8.2+, Composer, Node.js 20+, dan MySQL.
 
-## Learning Laravel
+```bash
+# 1. Clone repositori
+git clone https://github.com/HanifAuliya/jagaraperda.git
+cd jagaraperda
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# 2. Pasang dependensi
+composer install
+npm install
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+# 3. Siapkan environment
+cp .env.example .env
+php artisan key:generate
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Atur koneksi database dan kunci reCAPTCHA di `.env`:
 
-## Laravel Sponsors
+```env
+DB_DATABASE=jagaraperda
+DB_USERNAME=root
+DB_PASSWORD=
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+NOCAPTCHA_SITEKEY=your-site-key
+NOCAPTCHA_SECRET=your-secret-key
+```
 
-### Premium Partners
+```bash
+# 4. Migrasi dan data contoh
+php artisan migrate --seed
+php artisan storage:link
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 5. Jalankan aplikasi
+npm run dev
+php artisan serve
+```
 
-## Contributing
+Buka `http://127.0.0.1:8000`. Akun admin awal dibuat oleh `database/seeders/AdminUserSeeder.php`. **Ganti kata sandinya sebelum deploy ke production.**
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Untuk menjalankan tugas terjadwal (auto-expire aspirasi), tambahkan cron di server:
 
-## Code of Conduct
+```bash
+* * * * * cd /path/to/project && php artisan schedule:run >> /dev/null 2>&1
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Alur Status Aspirasi
 
-## Security Vulnerabilities
+| Status | Arti |
+| --- | --- |
+| 🆕 **Baru Diajukan** | Aspirasi baru masuk dan menunggu verifikasi petugas |
+| 🔍 **Terverifikasi** | Lolos verifikasi, menunggu tindak lanjut |
+| 💬 **Ditanggapi** | Petugas sudah memberi tanggapan |
+| ↩️ **Balasan Pelapor** | Pelapor membalas tanggapan petugas |
+| ✅ **Selesai** | Aspirasi selesai ditindaklanjuti dan tampil di *Aspirasi Tersampaikan* |
+| ⛔ **Ditolak** | Aspirasi tidak dapat diproses |
+| ⌛ **Kadaluwarsa** | Melewati tenggat, ditandai otomatis oleh scheduler |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Struktur Proyek
 
-## License
+```
+app/
+├── Console/Commands/AspirasiAutoExpire.php   # Scheduler kadaluwarsa
+├── Http/Controllers/                         # Raperda, Publikasi, Sitemap
+├── Livewire/
+│   ├── Admin/    # Dashboard, AspirasiQueue, RaperdaCrud, NewsCrud, GalleryCrud
+│   └── Public/   # AspirasiForm, AspirasiTracking, AspirasiSuksesList, NewsIndex, GalleryGrid
+└── Models/       # Aspirasi, Raperda, News, GalleryPhoto, TanggapanAspirasi, ...
+resources/views/  # Blade & komponen Livewire
+routes/web.php    # Rute publik & admin
+docs/screenshots/ # Gambar untuk README
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+<div align="center">
+
+Dikembangkan oleh **[Hanif Auliya](https://github.com/HanifAuliya)** · © 2026 JAGA RAPERDA Kalimantan Selatan
+
+</div>
