@@ -137,6 +137,9 @@ DB_PASSWORD=
 
 NOCAPTCHA_SITEKEY=your-site-key
 NOCAPTCHA_SECRET=your-secret-key
+
+# Password akun admin yang dibuat oleh seeder
+SEED_ADMIN_PASSWORD=ganti-dengan-password-kuat
 ```
 
 ```bash
@@ -149,7 +152,7 @@ npm run dev
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`. Akun admin awal dibuat oleh `database/seeders/AdminUserSeeder.php`. **Ganti kata sandinya sebelum deploy ke production.**
+Buka `http://127.0.0.1:8000`. Login admin dengan email `admin@jagaraperda.org` dan password dari `SEED_ADMIN_PASSWORD`. Jika variabel itu kosong, password bawaannya `password`, jadi **selalu isi `SEED_ADMIN_PASSWORD` sebelum deploy ke production.**
 
 Untuk menjalankan tugas terjadwal (auto-expire aspirasi), tambahkan cron di server:
 
